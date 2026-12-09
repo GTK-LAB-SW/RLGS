@@ -2,7 +2,7 @@
 
 ## WACV 2027
 
-[Project Page](https://gtk-lab-sw.github.io/rlgs.github.io/rlgs/) | [Paper](https://arxiv.org/abs/2508.04078) | [Pretrained Models](https://huggingface.co/stack93/RLGS_models/tree/main)
+[Project Page](https://gtk-lab-sw.github.io/RLGS/) | [Paper](https://arxiv.org/abs/2508.04078) | [Pretrained Models](https://huggingface.co/stack93/RLGS_models/tree/main)
 
 This is the official repository for the paper **"RLGS: Reinforcement Learning-Based Adaptive Hyperparameter Tuning for Gaussian Splatting"**.<br>
 [Zhan Li](https://lizhan17.github.io/web/),
