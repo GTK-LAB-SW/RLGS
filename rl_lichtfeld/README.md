@@ -8,6 +8,9 @@ The patch includes the C++ policy and CUDA split-geometry and rotation
 updates. Each run trains for 30,000 iterations with a cap of one million
 Gaussians and evaluates every eighth camera as a held-out view.
 
+For the separate Train experiment with densification and pruning disabled,
+see [Training without densification](../rl_lichfeld_no_densi/README.md).
+
 ## Setup
 
 Use x86-64 Linux with an NVIDIA GPU, the NVIDIA driver, CUDA Toolkit 12.8 or
@@ -68,7 +71,7 @@ geometry in the RLGS event log before reporting results.
 These values are from the archived paper runs. Native MRNF randomness and
 differences in GPU and CUDA versions can affect reconstruction metrics.
 
-The release recipe was checked on Stack with CUDA 13.2. Both native
+We tested this recipe with CUDA 13.2. Both native
 executables built from fresh checkouts and completed a 1,400-iteration
 Truck smoke test with all three metrics. The four 30,000-iteration
 records were checked against the archived paper runs.

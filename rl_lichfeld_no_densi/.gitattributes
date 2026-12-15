@@ -1,0 +1,4 @@
+*.patch text eol=lf whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+*.json text eol=lf
+*.csv text eol=lf
+*.py text eol=lf

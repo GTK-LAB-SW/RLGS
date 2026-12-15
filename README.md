@@ -20,7 +20,7 @@ Goertek Alpha Labs
 
 - `Aug 6, 2025`: Our [arXiv paper](https://arxiv.org/abs/2508.04078) is released.
 - `Oct 14, 2026`: Our paper has been accepted to WACV 2027. Thank you to all authors, reviewers, area chairs, and the 3DGS community.
-- Added the 20-iteration reproduction recipe for [LichtFeld Studio](rl_lichtfeld/README.md).
+- Added the [four-scene LichtFeld Studio comparison](rl_lichtfeld/README.md) and the [Train ablation without densification](rl_lichfeld_no_densi/README.md).
 
 ## Table of Contents
 
@@ -49,7 +49,8 @@ RLGS is adapted to each backbone's training procedure and hyperparameters. The i
 | [`rl_tmgs`](rl_tmgs/README.md) | Taming-3DGS |
 | [`rl_asymgs`](rl_asymgs/README.md) | AsymGS-EMA |
 | [`rl_mcmc`](rl_mcmc/README.md) | 3DGS-MCMC |
-| [`rl_lichtfeld`](rl_lichtfeld/README.md) | LichtFeld Studio |
+| [`rl_lichtfeld`](rl_lichtfeld/README.md) | LichtFeld Studio with native refinement |
+| [`rl_lichfeld_no_densi`](rl_lichfeld_no_densi/README.md) | LichtFeld Studio without densification or pruning |
 
 Each implementation has its own setup and validation instructions.
 
@@ -62,7 +63,8 @@ rlgs/
 ├── rl_tmgs/
 ├── rl_asymgs/
 ├── rl_mcmc/
-└── rl_lichtfeld/
+├── rl_lichtfeld/
+└── rl_lichfeld_no_densi/
 ```
 
 ## Installation and Reproduction
@@ -76,6 +78,12 @@ bash rl_lichtfeld/reproduce_tnt.sh
 ```
 
 Add `--scene all` to include Playroom and DrJohnson.
+
+The [separate Train ablation](rl_lichfeld_no_densi/README.md) compares native learning rates with RLLR while keeping all 182,686 initial Gaussians. Both runs disable densification and pruning from the start. To check the archived 30,000-step results without a GPU, run
+
+```bash
+python3 rl_lichfeld_no_densi/reproduce.py --verify-reference
+```
 
 ### Installation
 
@@ -91,8 +99,9 @@ Method-specific environment manifests and setup scripts are included. CUDA smoke
 | RL-AsymGS | RobustNeRF: Yoda, Crab, Statue, Android |
 | RL-MCMC | Mip-NeRF 360: the paper's seven-scene protocol |
 | RL-LichtFeld | Tanks and Temples (Train and Truck), Deep Blending (Playroom and DrJohnson) |
+| RL-LichtFeld without densification | Tanks and Temples (Train) |
 
-The RL-TMGS and RL-LichtFeld reproduction commands download and verify the official data for the selected scenes when needed. Each method's README documents the dataset layout and evaluation entry points.
+The RL-TMGS and four-scene RL-LichtFeld launchers can download and verify the official scenes. The Train ablation takes an existing scene directory via `--data`. Each method's README documents the dataset layout and evaluation entry points.
 
 ### Training and Testing
 
