@@ -20,7 +20,7 @@ Goertek Alpha Labs
 
 - `Aug 6, 2025`: Our [arXiv paper](https://arxiv.org/abs/2508.04078) is released.
 - `Oct 14, 2026`: Our paper has been accepted to WACV 2027. Thank you to all authors, reviewers, area chairs, and the 3DGS community.
-- More frameworks including LichtFeld Studio (WIP) coming soon.
+- Added the 20-iteration reproduction recipe for [LichtFeld Studio](rl_lichtfeld/README.md).
 
 ## Table of Contents
 
@@ -49,8 +49,9 @@ RLGS is adapted to each backbone's training procedure and hyperparameters. The i
 | [`rl_tmgs`](rl_tmgs/README.md) | Taming-3DGS |
 | [`rl_asymgs`](rl_asymgs/README.md) | AsymGS-EMA |
 | [`rl_mcmc`](rl_mcmc/README.md) | 3DGS-MCMC |
+| [`rl_lichtfeld`](rl_lichtfeld/README.md) | LichtFeld Studio |
 
-The three released implementations each have their own setup and validation instructions.
+Each implementation has its own setup and validation instructions.
 
 The repository is organized as follows:
 
@@ -60,16 +61,25 @@ rlgs/
 ├── docs/images/
 ├── rl_tmgs/
 ├── rl_asymgs/
-└── rl_mcmc/
+├── rl_mcmc/
+└── rl_lichtfeld/
 ```
 
 ## Installation and Reproduction
 
 RL-TMGS installation and one-command Train/Truck reproduction are documented in [rl_tmgs/README.md](rl_tmgs/README.md). For RL-AsymGS and RL-MCMC, start with the method README and `SETUP_AND_TEST.md` in the corresponding directory.
 
+RL-LichtFeld builds original LichtFeld Studio and the paper's RLGS variant, then evaluates both on held-out views. Run Train and Truck on Linux after installing the native build prerequisites. [RL-LichtFeld setup](rl_lichtfeld/README.md)
+
+```bash
+bash rl_lichtfeld/reproduce_tnt.sh
+```
+
+Add `--scene all` to include Playroom and DrJohnson.
+
 ### Installation
 
-Each implementation requires its matching PyTorch, CUDA and rasterizer dependencies. The methods use separate environments with their respective rasterizers.
+The Python implementations use separate environments with method-specific PyTorch, CUDA, and rasterizer dependencies. RL-LichtFeld uses the native C++ and CUDA build.
 
 Method-specific environment manifests and setup scripts are included. CUDA smoke tests and checkpoint evaluation were completed in compatible existing environments; fresh dependency downloads for all methods have not yet been verified end to end.
 
@@ -80,8 +90,9 @@ Method-specific environment manifests and setup scripts are included. CUDA smoke
 | RL-TMGS | Tanks and Temples, Deep Blending, DL3DV-140 |
 | RL-AsymGS | RobustNeRF: Yoda, Crab, Statue, Android |
 | RL-MCMC | Mip-NeRF 360: the paper's seven-scene protocol |
+| RL-LichtFeld | Tanks and Temples (Train and Truck), Deep Blending (Playroom and DrJohnson) |
 
-The RL-TMGS reproduction command downloads and verifies the official Train/Truck data when needed. The remaining method READMEs document their expected datasets, layouts and evaluation entry points.
+The RL-TMGS and RL-LichtFeld reproduction commands download and verify the official data for the selected scenes when needed. Each method's README documents the dataset layout and evaluation entry points.
 
 ### Training and Testing
 
@@ -99,6 +110,7 @@ Our implementations build on the following projects. We thank the authors for th
 - [Taming-3DGS](https://github.com/humansensinglab/taming-3dgs)
 - [AsymGS](https://github.com/steveli88/AsymGS)
 - [3DGS-MCMC](https://github.com/ubc-vision/3dgs-mcmc)
+- [LichtFeld Studio](https://github.com/MrNeRF/LichtFeld-Studio)
 
 Please also cite the backbone relevant to your experiments.
 
